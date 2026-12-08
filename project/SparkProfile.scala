@@ -42,8 +42,8 @@ object SparkProfile {
     scalatest             = "3.2.15",
     scalamock             = "5.2.0",
     sparkSnowflake        = "3.1.1",
-    elasticsearchArtifact = "elasticsearch-spark-30",
-    elasticsearch         = "9.0.0"
+    elasticsearchArtifact = "elasticsearch-spark-35",
+    elasticsearch         = "9.6.0"
   )
 
   val all: Seq[SparkProfile] = Seq(spark350)
