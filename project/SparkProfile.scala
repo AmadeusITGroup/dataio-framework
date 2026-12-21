@@ -32,21 +32,53 @@ object SparkProfile {
 
   /** The Spark 3.5.0 line, on Scala 2.12 and Java 8. */
   val spark350: SparkProfile = SparkProfile(
-    id                    = "3.5.0",
-    spark                 = "3.5.0",
-    scala                 = "2.12.15",
-    java                  = "8",
-    typesafeConfig        = "1.4.3",
-    slf4jApi              = "2.0.7",
-    commonsIo             = "2.13.0",
-    scalatest             = "3.2.15",
-    scalamock             = "5.2.0",
-    sparkSnowflake        = "3.1.1",
+    id = "3.5.0",
+    spark = "3.5.0",
+    scala = "2.12.15",
+    java = "8",
+    typesafeConfig = "1.4.3",
+    slf4jApi = "2.0.7",
+    commonsIo = "2.13.0",
+    scalatest = "3.2.15",
+    scalamock = "5.2.0",
+    sparkSnowflake = "3.1.1",
     elasticsearchArtifact = "elasticsearch-spark-35",
-    elasticsearch         = "9.6.0"
+    elasticsearch = "9.6.0"
   )
 
-  val all: Seq[SparkProfile] = Seq(spark350)
+  /** The Spark 4.1.0 line, on Scala 2.13 and Java 21. */
+  val spark410: SparkProfile = SparkProfile(
+    id = "4.1.0",
+    spark = "4.1.0",
+    scala = "2.13.18",
+    java = "21",
+    typesafeConfig = "1.4.3",
+    slf4jApi = "2.0.16",
+    commonsIo = "2.21.0",
+    scalatest = "3.2.19",
+    scalamock = "7.4.2",
+    sparkSnowflake = "3.2.4-spark_4.1",
+    elasticsearchArtifact = "elasticsearch-spark-41",
+    elasticsearch = "9.6.0",
+    testJavaOptions = Seq(
+      "--add-opens=java.base/java.lang=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
+      "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+      "--add-opens=java.base/java.io=ALL-UNNAMED",
+      "--add-opens=java.base/java.net=ALL-UNNAMED",
+      "--add-opens=java.base/java.nio=ALL-UNNAMED",
+      "--add-opens=java.base/java.util=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED",
+      "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED",
+      "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
+      "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED",
+      "--add-opens=java.base/sun.security.action=ALL-UNNAMED",
+      "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED"
+    )
+  )
+
+  val all: Seq[SparkProfile] = Seq(spark350, spark410)
 
   val default: SparkProfile = spark350
 

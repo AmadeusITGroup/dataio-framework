@@ -1,6 +1,6 @@
 package com.amadeus.dataio.testutils
 
-import org.apache.spark.sql.{SQLContext, SQLImplicits, SparkSession}
+import org.apache.spark.sql.SparkSession
 import org.scalatest.{BeforeAndAfter, Suite}
 
 /**
@@ -20,13 +20,9 @@ import org.scalatest.{BeforeAndAfter, Suite}
  *   }
  * }}}
  */
-trait SparkSuite extends Suite with BeforeAndAfter {
+trait SparkSuite extends Suite with BeforeAndAfter with SparkTestImplicits {
 
   implicit var sparkSession: SparkSession = _
-
-  object sparkTestImplicits extends SQLImplicits with Serializable {
-    protected override def _sqlContext: SQLContext = sparkSession.sqlContext
-  }
 
   before {
     sparkSession = SparkSession

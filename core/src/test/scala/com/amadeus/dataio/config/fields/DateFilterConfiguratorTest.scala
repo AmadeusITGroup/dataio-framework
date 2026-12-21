@@ -1,6 +1,8 @@
 package com.amadeus.dataio.config.fields
 
 import com.amadeus.dataio.testutils.ConfigCreator
+import com.typesafe.config.Config
+import org.apache.spark.sql.Column
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
@@ -16,7 +18,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   // ===== No Configuration Tests =====
 
   it should "return None when date_filter config is not present" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |some_other_config = "value"
                                          |""".stripMargin)
 
@@ -26,20 +28,20 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   // ===== reference+offset Syntax Tests =====
 
   it should "parse reference+offset syntax" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  reference = "2026-01-25"
                                          |  offset = "-7D"
                                          |}
                                          |""".stripMargin)
 
-    val result = getDateFilterConfig
+    val result: Option[DateFilterConfig] = getDateFilterConfig
     result shouldBe defined
     result.get shouldBe a[DateFilterConfig.Range]
   }
 
   it should "throw exception when only reference is provided (missing offset)" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  reference = "2026-01-25"
                                          |}
@@ -51,7 +53,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   }
 
   it should "throw exception when only offset is provided (missing reference)" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  offset = "-7D"
                                          |}
@@ -65,26 +67,26 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   // ===== from/until Syntax Tests =====
 
   it should "parse new syntax with both from and until" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  from = "2026-01-18"
                                          |  until = "2026-01-25"
                                          |}
                                          |""".stripMargin)
 
-    val result = getDateFilterConfig
+    val result: Option[DateFilterConfig] = getDateFilterConfig
     result shouldBe defined
     result.get shouldBe a[DateFilterConfig.Range]
   }
 
   it should "parse new syntax with only from" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  from = "2026-01-20"
                                          |}
                                          |""".stripMargin)
 
-    val result = getDateFilterConfig
+    val result: Option[DateFilterConfig] = getDateFilterConfig
     result shouldBe defined
     result.get match {
       case DateFilterConfig.FromOnly(date) =>
@@ -94,13 +96,13 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   }
 
   it should "parse new syntax with only until" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  until = "2026-01-25"
                                          |}
                                          |""".stripMargin)
 
-    val result = getDateFilterConfig
+    val result: Option[DateFilterConfig] = getDateFilterConfig
     result shouldBe defined
     result.get match {
       case DateFilterConfig.UntilOnly(date) =>
@@ -112,7 +114,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   // ===== Error Tests =====
 
   it should "throw exception when from == until" in new TestConfigurator {
-    implicit val configStr = """
+    implicit val configStr: String = """
                       |date_filter {
                       |  column = "bookingDate"
                       |  from = "2026-01-15"
@@ -120,7 +122,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
                       |}
                       |""".stripMargin
 
-    implicit val config = createConfig(configStr)
+    implicit val config: Config = createConfig(configStr)
 
     an[IllegalArgumentException] should be thrownBy {
       getDateFilterConfig
@@ -128,7 +130,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   }
 
   it should "throw exception when reference, offset and from are present" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  reference = "2026-01-25"
                                          |  offset = "-7D"
@@ -142,7 +144,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   }
 
   it should "throw exception when reference, offset, and until are present" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  reference = "2026-01-25"
                                          |  offset = "-7D"
@@ -158,7 +160,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   // ===== Invalid Configuration Tests =====
 
   it should "return None and log warning when date_filter exists but has no valid syntax" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  column = "booking_date"
                                          |}
@@ -169,7 +171,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   }
 
   it should "throw exception for invalid date format in from" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  from = "invalid-date"
                                          |}
@@ -181,7 +183,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   }
 
   it should "throw exception for invalid date format in until" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  until = "not-a-date"
                                          |}
@@ -197,18 +199,18 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   behavior of "DateFilterConfigurator.getDateFilterColumn"
 
   it should "return column when specified" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  column = "booking_date"
                                          |}
                                          |""".stripMargin)
 
-    val result = getDateFilterColumn
+    val result: Option[Column] = getDateFilterColumn
     result shouldBe defined
   }
 
   it should "return None when column is not specified" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |date_filter {
                                          |  from = "2026-01-20"
                                          |}
@@ -218,7 +220,7 @@ class DateFilterConfiguratorTest extends AnyFlatSpec with Matchers with ConfigCr
   }
 
   it should "return None when date_filter is not present" in new TestConfigurator {
-    implicit val config = createConfig("""
+    implicit val config: Config = createConfig("""
                                          |other_config = "value"
                                          |""".stripMargin)
 
