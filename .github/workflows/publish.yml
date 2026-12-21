@@ -63,6 +63,8 @@ jobs:
           # build checks this and fails fast, so the two cannot drift silently.
           - spark_profile: "3.5.0"
             java: 8
+          - spark_profile: "4.1.0"
+            java: 21
     env:
       GITHUB_REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       SPARK_PROFILE: ${{ matrix.spark_profile }}
