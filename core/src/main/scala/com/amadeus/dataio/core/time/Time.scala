@@ -134,7 +134,7 @@ object Time {
      * @throws IllegalArgumentException when the modifier is incorrect
      */
     def truncate(modifier: String): LocalDateTime = {
-      modifier.getModifier match {
+      modifier.getModifier() match {
         case Modifiers.TruncSecond => time.truncSecond
         case Modifiers.TruncMinute => time.truncMinute
         case Modifiers.TruncHour   => time.truncHour
@@ -157,7 +157,7 @@ object Time {
       val delta  = Try(Integer.parseInt(modifier.substring(1, modifier.length - 1)))
       if (delta.isSuccess) {
         if (sign.equals("-")) {
-          letter.getModifier match {
+          letter.getModifier() match {
             case Modifiers.LetterSecond => time.minusSeconds(delta.get)
             case Modifiers.LetterMinute => time.minusMinutes(delta.get)
             case Modifiers.LetterHour   => time.minusHours(delta.get)
@@ -168,7 +168,7 @@ object Time {
             case _                      => throw new IllegalArgumentException(modifier)
           }
         } else if (sign.equals("+")) {
-          letter.getModifier match {
+          letter.getModifier() match {
             case Modifiers.LetterSecond => time.plusSeconds(delta.get)
             case Modifiers.LetterMinute => time.plusMinutes(delta.get)
             case Modifiers.LetterHour   => time.plusHours(delta.get)
@@ -196,7 +196,7 @@ object Time {
     def applySetter(letter: String, right: String): LocalDateTime = {
       val value = Try(Integer.parseInt(right))
       if (value.isSuccess) {
-        letter.getModifier match {
+        letter.getModifier() match {
           case Modifiers.LetterSecond => time.withSecond(value.get)
           case Modifiers.LetterMinute => time.withMinute(value.get)
           case Modifiers.LetterHour   => time.withHour(value.get)
@@ -301,7 +301,7 @@ object Time {
   def calculateTime(reference: LocalDateTime, modifiers: Array[String] = Array.empty): LocalDateTime = {
     modifiers.foldLeft(reference) { (date, modifier) =>
       if (!modifier.isEmpty) {
-        modifier.isTruncateModifier match {
+        modifier.isTruncateModifier() match {
           case true => date.truncate(modifier)
           case false => {
             val parts = modifier.split("=")

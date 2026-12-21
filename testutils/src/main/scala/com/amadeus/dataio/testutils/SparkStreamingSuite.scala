@@ -41,7 +41,7 @@ trait SparkStreamingSuite extends SparkSuite {
     val streamWriter = dataFrame.writeStream
       .format("memory")
       .queryName(tmpTableName)
-      .trigger(Trigger.Once())
+      .trigger(Trigger.AvailableNow())
       .start()
 
     streamWriter.awaitTermination(2000)

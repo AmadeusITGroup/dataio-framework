@@ -80,7 +80,8 @@ trait InstantiationHelper {
   def instantiateWithEmptyConstructor[T](fullyQualifiedClassName: String): T = {
     Class
       .forName(fullyQualifiedClassName)
-      .newInstance
+      .getDeclaredConstructor()
+      .newInstance()
       .asInstanceOf[T]
   }
 }

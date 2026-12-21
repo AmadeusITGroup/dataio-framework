@@ -4,7 +4,7 @@ import com.amadeus.dataio.core.Logging
 import com.typesafe.config.{Config, ConfigFactory}
 
 import java.io.File
-import java.net.URL
+import java.net.URI
 import scala.util.Try
 
 /** Contains the configuration of the application.
@@ -44,7 +44,7 @@ case object PipelineConfig extends Logging {
     */
   def apply(configLocation: String): PipelineConfig = {
     val config = Try {
-      ConfigFactory.parseURL(new URL(configLocation))
+      ConfigFactory.parseURL(new URI(configLocation).toURL)
     } getOrElse {
       ConfigFactory.parseFile(new File(configLocation))
     }

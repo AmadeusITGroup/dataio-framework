@@ -38,6 +38,6 @@ class IdentityTest extends SparkSpec with Matchers {
 
     val outputDF: DataFrame = new Identity().featurize(inputDF)
 
-    outputDF.collect should contain theSameElementsAs inputDF.collect
+    outputDF.collect() should contain theSameElementsAs inputDF.collect()
   }
 }

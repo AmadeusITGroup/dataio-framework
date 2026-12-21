@@ -21,7 +21,7 @@ case class TestOutput(
   override def write[T](data: Dataset[T])(implicit spark: SparkSession): Unit = {
     logger.info(s"writing: $name")
     logger.info(s"path: $path")
-    TestDataStore.save(path, data.toDF)
+    TestDataStore.save(path, data.toDF())
   }
 }
 

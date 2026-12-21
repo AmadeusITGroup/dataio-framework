@@ -1,6 +1,7 @@
 package com.amadeus.dataio.testutils
 
 import org.apache.spark.rdd.RDD
+import scala.language.implicitConversions
 import org.apache.spark.sql.{Dataset, DatasetHolder, Encoder, SQLImplicits, SparkSession}
 
 /** Spark 4.x flavour: SQLImplicits needs a SparkSession and the Seq/RDD conversions implemented. */
