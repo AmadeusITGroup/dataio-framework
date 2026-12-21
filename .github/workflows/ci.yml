@@ -26,6 +26,8 @@ jobs:
           # build checks the running JDK against the profile and fails fast, so drift is caught here.
           - spark_profile: "3.5.0"
             java: 8
+          - spark_profile: "4.1.0"
+            java: 21
     env:
       SPARK_PROFILE: ${{ matrix.spark_profile }}
     steps:

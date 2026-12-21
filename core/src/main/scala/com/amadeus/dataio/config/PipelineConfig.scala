@@ -4,7 +4,7 @@ import com.amadeus.dataio.core.Logging
 import com.typesafe.config.{Config, ConfigFactory}
 
 import java.io.File
-import java.net.URL
+import java.net.URI
 import scala.util.Try
 
 /** Contains the configuration of the application.
@@ -30,7 +30,7 @@ case object PipelineConfig extends Logging {
     val info       = Try(config.getConfig("info")).toOption
     val processing = ConfigNodeCollection("processing", config)
     logger.info(s"Config: processing [${processing.nodes.mkString(",")}] ")
-    val inputConfig  = ConfigNodeCollection("input", config)
+    val inputConfig = ConfigNodeCollection("input", config)
     logger.info(s"Config: input [${inputConfig.nodes.mkString(",")}] ")
     val outputConfig = ConfigNodeCollection("output", config)
     logger.info(s"Config: output [${outputConfig.nodes.mkString(",")}] ")
@@ -44,7 +44,7 @@ case object PipelineConfig extends Logging {
     */
   def apply(configLocation: String): PipelineConfig = {
     val config = Try {
-      ConfigFactory.parseURL(new URL(configLocation))
+      ConfigFactory.parseURL(new URI(configLocation).toURL)
     } getOrElse {
       ConfigFactory.parseFile(new File(configLocation))
     }

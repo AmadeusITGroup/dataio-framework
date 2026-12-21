@@ -107,6 +107,8 @@ lazy val versionSettings = Seq(
 )
 
 lazy val commonSettings = versionSettings ++ Seq(
+  // Forked test JVMs start in the project directory, but tests resolve resources from the build root.
+  Test / forkOptions := (Test / forkOptions).value.withWorkingDirectory((ThisBuild / baseDirectory).value),
   libraryDependencies ++= Seq(
     "org.apache.spark" %% "spark-sql"  % profile.spark,
     "org.apache.spark" %% "spark-core" % profile.spark,
